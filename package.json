@@ -1,0 +1,52 @@
+{
+  "name": "qs",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "qs": "./bin/qs"
+  },
+  "scripts": {
+    "qs": "bun run src/main.ts",
+    "dev": "bun --watch run src/main.ts",
+    "copy-assets": "mkdir -p dist/theme dist/assets dist/export-html/vendor && cp node_modules/@mariozechner/pi-coding-agent/dist/modes/interactive/theme/*.json dist/theme/ && cp node_modules/@mariozechner/pi-coding-agent/dist/modes/interactive/assets/*.png dist/assets/ && cp node_modules/@mariozechner/pi-coding-agent/dist/core/export-html/template.* dist/export-html/ && cp node_modules/@silvia-odwyer/photon-node/photon_rs_bg.wasm dist/ && cp node_modules/@mariozechner/pi-coding-agent/package.json dist/",
+    "build": "bun build --compile --target=bun src/main.ts --outfile dist/qs && bun run copy-assets",
+    "typecheck": "tsc --noEmit 2>&1 | grep -v -E '^(node_modules|extensions/_upstream\\.ts)' | (! grep -E '\\.ts\\([0-9]+,[0-9]+\\):')",
+    "format": "bunx biome format --write .",
+    "lint": "bunx biome lint ."
+  },
+  "dependencies": {
+    "@mariozechner/pi-coding-agent": "^0.67.1",
+    "@mariozechner/pi-agent-core": "*",
+    "@mariozechner/pi-ai": "*",
+    "@mariozechner/pi-tui": "*",
+    "@sinclair/typebox": "^0.34.41",
+    "pi-subagents": "0.14.0",
+    "pi-web-access": "0.10.6",
+    "@burneikis/pi-vim": "1.4.0",
+    "pi-rewind": "0.5.0",
+    "pi-fff": "0.1.7",
+    "@aliou/pi-processes": "0.7.1",
+    "pi-btw": "0.3.7",
+    "pi-ask-user": "0.6.1",
+    "@samfp/pi-memory": "0.2.0",
+    "pi-collapse-tools": "0.1.4",
+    "pi-free": "github:apmantza/pi-free",
+    "@mozilla/readability": "^0.5.0",
+    "linkedom": "^0.16.0",
+    "p-limit": "^6.1.0",
+    "turndown": "^7.2.0",
+    "unpdf": "^1.4.0",
+    "@ff-labs/fff-node": "^0.5.2",
+    "better-result": "^2.8.2",
+    "@aliou/pi-utils-settings": "^0.10.0",
+    "@aliou/pi-utils-ui": "^0.1.0",
+    "@aliou/sh": "^0.1.0",
+    "better-sqlite3": "^11.9.1"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  }
+}
